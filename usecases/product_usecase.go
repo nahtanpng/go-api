@@ -30,3 +30,13 @@ func (pu *ProductUseCase) CreateProduct(product models.Product) (models.Product,
 
 	return product, nil
 }
+
+func (pu *ProductUseCase) GetProductById(id_product int) (*models.Product, error) {
+	product, err := pu.repository.GetProductById(id_product)
+
+	if err != nil {
+		return nil, err
+	}
+
+	return product, nil
+}
