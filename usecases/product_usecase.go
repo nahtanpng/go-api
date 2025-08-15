@@ -18,3 +18,15 @@ func NewProductUseCase(repo repositories.ProductRepository) ProductUseCase {
 func (pu *ProductUseCase) GetProducts() ([]models.Product, error) {
 	return pu.repository.GetProducts()
 }
+
+func (pu *ProductUseCase) CreateProduct(product models.Product) (models.Product, error) {
+	productId, err := pu.repository.CreateProduct(product)
+
+	if err != nil {
+		return models.Product{}, err
+	}
+
+	product.ID = productId
+
+	return product, nil
+}
